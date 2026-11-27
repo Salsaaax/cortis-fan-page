@@ -17,9 +17,6 @@
     <header class="navbar">
         <div class="header">
             <div class="left-header"><a href="index.html">CORTIS</a></div>
-            <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="nav-menu">
-                <i class="bi bi-list"></i>
-            </button>
             <nav class="right-navbar" id="nav-menu">
                 <ul>
                     <li class="home"><a href="index.html" aria-current="page"><i class="bi bi-house"></i> Home</a></li>
@@ -152,6 +149,34 @@
         </div>
     </div>
 
+    <div class="album-modal" id="album-modal">
+        <div class="album-box">
+            <div class="album-top">
+                <span>CORTIS / DISCOGRAPHY</span>
+                <button class="album-close" id="album-close" type="button" aria-label="Tutup"><i class="bi bi-x-lg"></i></button>
+            </div>
+
+            <div class="album-head">
+                <img id="album-img" src="" alt="">
+                <div>
+                    <h2 id="album-title"></h2>
+                    <p id="album-year"></p>
+                    <p id="album-type"></p>
+                    <a class="play-album" id="album-play" href="#" target="_blank" rel="noopener">
+                        <i class="bi bi-play-circle-fill"></i> PLAY ALBUM
+                    </a>
+                </div>
+            </div>
+
+            <div class="tracklist-head">
+                <h4>TRACKLIST</h4>
+                <span id="album-count"></span>
+            </div>
+            <ol class="tracklist" id="album-tracks"></ol>
+
+        </div>
+    </div>
+
     <footer>
         <p>Made by Armellia Salsabilla</p>
         <a href="#beranda">Back to Top</a>
@@ -159,6 +184,7 @@
 
     <script src="js/main.js"></script>
     <script src="js/members.js"></script>
+    <script src="js/albums.js"></script>
 
 </body>
 </html>

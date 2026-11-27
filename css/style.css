@@ -343,10 +343,7 @@ table {
     width: 32px;
     height: 3px;
     margin-bottom: var(--space-1);
-    background: var(--blue);
 }
-.album .greengreen::before     { background: var(--rose); }
-.album .greengreen-new::before { background: var(--green); }
 
 footer {
     display: flex;
@@ -520,5 +517,241 @@ footer a {
     .modal-box img {
         min-height: 0;
         height: 260px;
+    }
+}
+
+@media (max-width: 900px) {
+    .card-member {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .album {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+
+    .hero-content {
+        margin: 4rem 0;
+    }
+
+    .hero-content h1 {
+        padding-bottom: 1rem;
+    }
+
+    .hero-content p {
+        padding-bottom: 1.5rem;
+    }
+
+    .card-member {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .album {
+        grid-template-columns: 1fr;
+    }
+
+    .table-wrap table {
+        min-width: 560px;
+    }
+
+    .table-wrap td {
+        padding: 8px 10px 8px 0;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: var(--space-2);
+        text-align: center;
+    }
+}
+
+.album > div {
+    cursor: pointer;
+}
+
+.album-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-2);
+    background: rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s, visibility 0.25s;
+}
+
+.album-modal.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.album-box {
+    --album-bg: #242428;       
+    width: 100%;
+    max-width: 760px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: var(--space-3) var(--space-3) var(--space-2);
+    background: var(--album-bg);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 15px;
+    color: #f4f1e8;
+}
+
+.album-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-3);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #b9b6ae;
+}
+
+.album-close {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    background: none;
+    border: none;
+    color: #f4f1e8;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.album-close:hover {
+    color: var(--green);
+}
+
+.album-head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.album-head img {
+    width: 125px;
+    height: 125px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.album-head h2 {
+    margin-bottom: 6px;
+    font-family: "DM Sans", Arial, sans-serif;
+    font-weight: 700;
+    font-size: 1.4rem;
+    line-height: 1.2;
+    overflow-wrap: break-word;
+}
+
+.album-head p {
+    font-size: 13px;
+    color: #b9b6ae;
+}
+
+.play-album {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: var(--space-1);
+    font-size: 13px;
+    font-weight: 700;
+    color: #f4f1e8;
+    text-decoration: none;
+}
+
+.play-album i {
+    font-size: 1.3rem;
+    color: var(--green);
+}
+
+.play-album:hover {
+    color: var(--green);
+}
+
+.tracklist-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-3) 0 var(--space-1);
+}
+
+.tracklist-head span {
+    font-size: 12px;
+    color: #b9b6ae;
+}
+
+.tracklist {
+    list-style: none;
+}
+
+.tracklist li {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tracklist a {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 1.1rem 0;
+    color: #f4f1e8;
+    text-decoration: none;
+}
+
+.tracklist a:hover {
+    color: var(--green);
+}
+
+.track-no {
+    width: 22px;
+    font-size: 13px;
+    color: #b9b6ae;
+}
+
+.track-title {
+    flex: 1;
+}
+
+.tracklist .bi-play-circle {
+    color: #b9b6ae;
+}
+
+.tracklist a:hover .bi-play-circle {
+    color: var(--green);
+}
+
+.new-badge {
+    margin-left: 8px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #0c0c0d;
+    background: var(--green);
+    border-radius: 99px;
+}
+
+@media (max-width: 600px) {
+    .album-head {
+        gap: var(--space-2);
+    }
+
+    .album-head img {
+        width: 90px;
+        height: 90px;
+    }
+
+    .album-head h2 {
+        font-size: 1.1rem;
     }
 }
