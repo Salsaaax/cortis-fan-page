@@ -287,6 +287,9 @@ tbody tr:hover { background: var(--surface); }
 .ask {
     display: flex;
     flex-direction: column;
+    width: 100%;
+    max-width: 600px;
+    margin: 0;
     padding: var(--space-3);
     background: var(--surface);
     border-radius: var(--radius);
@@ -344,4 +347,56 @@ footer a {
     text-decoration: none;
     font-weight: bold;
     font-size: 15px;
+}
+
+@media (max-width: 900px) {
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .steps {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    main {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+    }
+
+    .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-1);
+        padding-top: 2rem;
+    }
+
+    .chips label {
+        padding: 0.5rem 1.2rem;
+    }
+
+    .product-grid {
+        gap: var(--space-1);
+    }
+
+    .product-body {
+        padding: 1rem;
+    }
+
+    .steps {
+        grid-template-columns: 1fr;
+    }
+
+    .steps li {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+    }
+
+    footer {
+        flex-direction: column;
+        gap: var(--space-2);
+        text-align: center;
+    }
 }

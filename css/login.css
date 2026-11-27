@@ -79,7 +79,7 @@ body {
 .welcome a {
     display: inline-block;
     margin-top: 1.5rem;
-    color: var(--green);
+    color: white;
     text-decoration: none;
 }
 
@@ -187,3 +187,230 @@ body {
 }
 
 .forgot:hover, .signup a:hover { text-decoration: none; }
+
+.error {
+    display: block;
+    margin-top: 4px;
+    font-size: 13px;
+    color: #ff7a6e;
+}
+
+.form input.invalid {
+    border-color: #ff7a6e;
+}
+
+.form-msg {
+    display: block;
+    margin-top: 0.6rem;
+    font-size: 14px;
+    text-align: center;
+}
+
+.form-msg.success { color: var(--green); font-weight: 700; }
+
+.error:empty,
+.form-msg:empty {
+    display: none;
+}
+.form-msg.info    { color: var(--yellow); }
+
+.input-wrap {
+    position: relative;
+}
+
+.form .input-wrap input {
+    padding-right: 4.5rem;
+}
+
+.form .toggle-pass {
+    position: absolute;
+    top: 50%;
+    right: 0.5rem;
+    transform: translateY(-50%);
+    margin: 0;
+    padding: 0.3rem 0.7rem;
+    font-size: 13px;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    border-radius: 8px;
+}
+
+.form .toggle-pass:hover {
+    background: rgb(214, 214, 214);
+    color: var(--bg);
+    border: none;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.7);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s, visibility 0.25s;
+}
+
+.modal.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.register-box {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    max-height: 92vh;
+    overflow-y: auto;
+    padding: 2rem 2.5rem;
+    background: rgba(26, 26, 28, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    transform: translateY(20px);
+    transition: transform 0.25s;
+}
+
+.modal.show .register-box {
+    transform: translateY(0);
+}
+
+.register-box h2 {
+    margin: 0;
+    font-family: "Archivo Black", "Arial Black", sans-serif;
+    font-weight: 400;
+    font-size: 1.8rem;
+}
+
+.modal-sub {
+    margin: 0.3rem 0 1rem;
+    color: var(--text-dim);
+    margin-bottom: 0.2rem;
+}
+
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 34px;
+    height: 34px;
+    font-size: 1.2rem;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.modal-close:hover {
+    background: rgba(255, 255, 255, 0.486);
+    color: var(--bg);
+}
+
+.register-form .field {
+    margin-top: 1.6rem;
+}
+
+.register-form button {
+    margin-top: 2rem;
+}
+
+.register-form input {
+    padding: 0.6rem 1rem;
+}
+
+.register-form label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-weight: 700;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin: 1.2rem 0;
+    color: var(--text-dim);
+    font-size: 14px;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.google-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.6rem;
+    width: 100%;
+    padding: 0.75rem;
+    font: inherit;
+    font-weight: 700;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.google-btn:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.google-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+.switch {
+    margin: 1.2rem 0 0;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.switch a {
+    color: var(--green);
+}
+
+@media (max-width: 900px) {
+    .card {
+        flex-direction: column;
+        gap: 2rem;
+        text-align: center;
+    }
+
+    .welcome {
+        width: 100%;
+    }
+
+    .welcome h1 {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .welcome h5 {
+        font-size: 18px;
+    }
+
+    .card-login {
+        width: 100%;
+        max-width: 440px;
+        text-align: left;
+    }
+}
+
+@media (max-width: 480px) {
+    .card-login,
+    .register-box {
+        padding: 1.5rem;
+    }
+}

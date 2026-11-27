@@ -7,6 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;700&display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="css/login.css">
 </head>
 <body>
@@ -23,19 +24,28 @@
             </div>
 
             <div class="card-login">
-                <form class="form">
+                <form class="form" id="login-form" novalidate>
                     <div class="email">
                         <label for="email">Email</label>
                         <input type="email" id="email" placeholder="Enter your email">
+                        <small class="error" id="email-error"></small>
                     </div>
                     <div class="password">
                         <label for="password">Password</label>
-                        <input type="password" id="password" placeholder="********">
-                        <a class="forgot" href="#">Forgot password?</a>
+                        <div class="input-wrap">
+                            <input type="password" id="password" placeholder="********">
+                            <button type="button" class="toggle-pass" id="toggle-pass" aria-label="Show password">
+                             <i class="bi bi-eye"></i>
+                            </button>
+                        </div>
+                        <small class="error" id="password-error"></small>
+                        <a class="forgot" href="#" id="forgot-link">Forgot password?</a>
+                        <small class="form-msg" id="forgot-msg"></small>
                     </div>
                     <button type="submit">SIGN IN</button>
+                    <small class="form-msg" id="login-msg"></small>
                     <div class="sign-in">
-                        <p>
+                        <p id="google-login">
                             <svg viewBox="0 0 48 48" aria-hidden="true">
                                 <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
                                 <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
@@ -43,11 +53,61 @@
                                 <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
                             </svg> Sign in with Google
                         </p>
+                        <small class="form-msg" id="google-login-msg"></small>
                     </div>
-                    <p class="signup">Are you new?&nbsp;<a href="#"> Create an Account</a></p>
+                    <p class="signup">Are you new?&nbsp;<a href="#" id="open-register"> Create an Account</a></p>
                 </form>
             </div>
         </div>
     </main>
+
+    <div class="modal" id="register-modal">
+        <div class="register-box">
+            <button class="modal-close" id="register-close" type="button" aria-label="Close">&times;</button>
+            <h2>Create an Account</h2>
+            <p class="modal-sub">Join the COER community in a few seconds.</p>
+
+            <form class="form register-form" id="register-form" novalidate>
+                <div class="field">
+                    <label for="reg-name">Name</label>
+                    <input type="text" id="reg-name" placeholder="Your name">
+                    <small class="error" id="reg-name-error"></small>
+                </div>
+                <div class="field">
+                    <label for="reg-email">Email</label>
+                    <input type="email" id="reg-email" placeholder="name@email.com">
+                    <small class="error" id="reg-email-error"></small>
+                </div>
+                <div class="field">
+                    <label for="reg-password">Password</label>
+                    <input type="password" id="reg-password" placeholder="At least 6 characters">
+                    <small class="error" id="reg-password-error"></small>
+                </div>
+                <div class="field">
+                    <label for="reg-confirm">Confirm Password</label>
+                    <input type="password" id="reg-confirm" placeholder="Repeat your password">
+                    <small class="error" id="reg-confirm-error"></small>
+                </div>
+                <button type="submit">CREATE ACCOUNT</button>
+                <small class="form-msg" id="register-msg"></small>
+            </form>
+
+            <div class="divider"><span>or</span></div>
+
+            <button type="button" class="google-btn" id="google-register">
+                <svg viewBox="0 0 48 48" aria-hidden="true">
+                                        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                                        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                                        <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                                        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+                                    </svg> Sign up with Google
+            </button>
+            <small class="form-msg" id="google-register-msg"></small>
+
+            <p class="switch">Already have an account? <a href="#" id="back-to-login">Sign in</a></p>
+        </div>
+    </div>
+
+    <script src="js/login.js"></script>
 </body>
 </html>
