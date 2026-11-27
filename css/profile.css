@@ -189,8 +189,6 @@ body {
     font-weight: 700;
 }
 
-.minat li:hover { border-color: var(--green); }
-
 .contact ul {
     display: grid;
     grid-template-columns: 1fr 1fr;

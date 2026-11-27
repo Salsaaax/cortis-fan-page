@@ -147,7 +147,7 @@
           fees.
         </p>
 
-          <form class="ask" action="#">
+          <form class="ask" id="ask-form" action="#">
             <h4>Ask about jastip or share your opinion about our website/product</h4>
             <label for="nama">Name</label>
             <input type="text" id="nama" placeholder="Your name" />
@@ -156,6 +156,7 @@
             <label for="item">Which item?</label>
             <input type="text" id="item" placeholder="GREENGREEN album" />
             <button type="submit">Send question</button>
+            <p class="form-error" id="form-error"></p>
           </form>
         </div>
       </section>
@@ -165,6 +166,17 @@
       <p>Made by Armellia Salsabilla</p>
       <a href="index.html">Back to Home</a>
     </footer>
+
+    <div class="popup" id="popup">
+      <div class="popup-box">
+        <i class="bi bi-check-circle-fill"></i>
+        <h3>Thank you!</h3>
+        <p id="popup-text"></p>
+        <button type="button" id="popup-close">OK</button>
+      </div>
+    </div>
+
     <script src="js/main.js"></script>
+    <script src="js/merch.js"></script>
   </body>
 </html>
