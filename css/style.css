@@ -189,8 +189,7 @@ h3 i {
 .btn:hover { background: var(--text); }
 
 .deskripsi {
-    margin-top: 3rem;
-    margin-left: 1.5rem;
+    margin: 2rem 1.5rem 2rem;
     text-align: justify;
 }
 
@@ -450,13 +449,13 @@ footer a {
 }
 
 .modal-info dt {
-    color: var(--green);
+    color: rgb(176, 93, 93);
     font-weight: 700;
 }
 
 .modal-info h4 {
     margin-bottom: 6px;
-    color: var(--green);
+    color:rgb(176, 93, 93);;
 }
 
 .modal-info ul {
@@ -480,7 +479,7 @@ footer a {
 }
 
 .modal-close:hover {
-    background: var(--green);
+    background: rgba(138, 138, 138, 0.876);
     color: var(--bg);
 }
 
@@ -494,17 +493,17 @@ footer a {
 
 .modal-nav button {
     padding: 8px 16px;
-    border: 2px solid var(--green);
+    border: 2px solid white;
     border-radius: 99px;
     background: transparent;
-    color: var(--green);
+    color: white;
     font: inherit;
     font-weight: 700;
     cursor: pointer;
 }
 
 .modal-nav button:hover {
-    background: var(--green);
+    background: white;
     color: var(--bg);
 }
 
